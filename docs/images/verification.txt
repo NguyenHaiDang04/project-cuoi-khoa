@@ -11,6 +11,19 @@ PASS: Create student from the WinForms editor.
 PASS: Edit existing student and reload persisted address.
 PASS: Student search uses literal parameters.
 PASS: Student search finds Vietnamese names.
+PASS: Dang: blank student fields show ErrorProvider and do not insert a row.
+PASS: Dang: duplicate student code is rejected through the Save button.
+PASS: Dang: invalid phone is rejected through the Save button.
+PASS: Dang: invalid email is rejected through the Save button.
+PASS: Dang: BUS rejects today's birth date.
+PASS: Dang: BUS rejects birth dates before 1900.
+PASS: Dang: date picker prevents selecting today or a future birth date.
+PASS: Dang: New resets the selected ID and inserts rather than overwriting the old student.
+PASS: Dang: student code and name are normalized; empty optional email is accepted.
+PASS: Dang: search by student code returns the expected student.
+PASS: Dang: search by phone returns the expected student.
+PASS: Dang: unmatched search returns an empty grid without error.
+PASS: Dang: temporary personal-test data can be deleted without affecting other students.
 PASS: Create course and tuition from the form.
 PASS: Class end date before start date is rejected.
 PASS: Create class with course, teacher, dates and capacity.
@@ -29,6 +42,8 @@ PASS: CSV export preserves Vietnamese data and UTF-8 BOM for Excel.
 PASS: CSV quotes commas and quotation marks and neutralizes formula-like cells.
 PASS: Staff cannot delete records even when BUS is called directly.
 PASS: Staff can open training tabs but delete is disabled.
+PASS: Dang: wrong current password is rejected.
+PASS: Dang: a short new password is rejected.
 PASS: Password confirmation mismatch is rejected.
 PASS: Change password works from form.
 PASS: Restarting/seeding preserves changed account passwords.
@@ -43,4 +58,4 @@ PASS: Inactive course still rejects creation of a new class.
 PASS: Inactive course still rejects new enrollments in an existing class.
 PASS: Concurrent enrollment for the last seat admits exactly one student.
 PASS: Reinitialization preserves newly created students and enrollments.
-RESULT: PASS (45 checks)
+RESULT: PASS (60 checks)

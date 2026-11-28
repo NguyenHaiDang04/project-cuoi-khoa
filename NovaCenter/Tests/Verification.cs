@@ -19,7 +19,7 @@ using NovaCenter.GUI;
 
 namespace NovaCenter.Tests
 {
-    internal sealed class Verification
+    internal sealed partial class Verification
     {
         private readonly string output;
         private readonly List<string> log = new List<string>();
@@ -161,6 +161,8 @@ namespace NovaCenter.Tests
             Set("txtSearch","");
             Click("btnSearch");
 
+            CheckDangStudentCases(student);
+
             Tab("tabCourses");
             Click("btnNewCourse");
             Set("txtCourseCode","PYTHON");
@@ -277,6 +279,7 @@ namespace NovaCenter.Tests
                 staffForm.Close();
             }
 
+            CheckDangPasswordCases();
             Tab("tabPassword");
             Set("txtOldPassword","Admin@123");
             Set("txtNewPassword","NewAdmin@123");
