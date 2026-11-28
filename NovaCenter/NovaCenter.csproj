@@ -47,6 +47,7 @@
     <Compile Include="GUI\MainForm.Password.cs" />
     <Compile Include="GUI\Ui.cs" />
     <Compile Include="Tests\Verification.cs" />
+    <Compile Include="Tests\DangVerification.cs" />
     <Compile Include="Program.cs" />
     <None Include="App.config" />
     <EmbeddedResource Include="..\Database\Schema.sql"><LogicalName>NovaCenter.Schema.sql</LogicalName></EmbeddedResource>
