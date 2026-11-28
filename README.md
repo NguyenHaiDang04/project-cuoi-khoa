@@ -30,6 +30,7 @@ Mục tiêu của đề tài là vận dụng các kiến thức đã học về
 
 ### Tài liệu để từng thành viên bắt đầu
 
+- [Cách tải đủ bài, chạy form và kiểm thử](docs/CHAY_VA_KIEM_THU.md) hướng dẫn mở solution, chạy script và đọc kết quả.
 - [Hướng dẫn từng bước và phân công theo file](docs/HUONG_DAN_THUC_HIEN.md) gồm cách chạy, đọc code, bài thực hành chung và cách ghép bằng Git.
 - [Ma trận kiểm thử chi tiết](docs/KE_HOACH_KIEM_THU.md) gồm 22 nhóm tình huống, kết quả mong đợi, người phụ trách và những mục cần thử tay.
 - [Bàn giao phần Nguyễn Hải Đăng](docs/PHAN_VIEC_NGUYEN_HAI_DANG.md) gồm luồng xử lý, các ca đã kiểm tra và cách thực hành lại.
@@ -122,6 +123,8 @@ Quan hệ dữ liệu gồm KhoaHoc → LopHoc, HocVien → DangKy, LopHoc → D
 Mỗi thành viên phụ trách giao diện, truy vấn, kiểm tra dữ liệu và thử chức năng của module mình. Các phần dùng chung gồm [Models.cs](NovaCenter/DTO/Models.cs), [Db.cs](NovaCenter/DAL/Db.cs), [Ui.cs](NovaCenter/GUI/Ui.cs), [Validation.cs](NovaCenter/BUS/Validation.cs), bố cục form và script CSDL.
 
 Cả nhóm thống nhất cấu trúc bảng, ghép chương trình, kiểm thử luồng hoàn chỉnh và chuẩn bị báo cáo, thuyết trình. Bảng trên thể hiện nhiệm vụ của từng thành viên.
+
+![Sơ đồ phân công ba thành viên](docs/images/so_do_phan_cong.png)
 
 ## 7. Hướng dẫn cài đặt và chạy
 
