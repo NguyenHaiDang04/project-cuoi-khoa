@@ -2,7 +2,7 @@
 
 ## 1. Cần tải những gì?
 
-Tải toàn bộ repo ở nhánh [hoc-vien](https://github.com/NguyenHaiDang04/project-cuoi-khoa/tree/hoc-vien): chọn **Code → Download ZIP**, giải nén rồi mở thư mục có `NovaCenter.sln`. Nhánh này có đủ ba module để chạy chung; tên nhánh thể hiện phần việc được phân công cho Đăng.
+Tải toàn bộ [repo của nhóm](https://github.com/NguyenHaiDang04/project-cuoi-khoa) từ nhánh `main`. Chọn **Code → Download ZIP**, giải nén rồi mở thư mục có `NovaCenter.sln`.
 
 Nếu đang xem thư mục `NovaCenter` trên GitHub, trở về thư mục gốc của repo một cấp. Solution, Database và script kiểm thử nằm ở cấp cha.
 
@@ -63,13 +63,13 @@ Script sẽ tự tìm MSBuild, build cấu hình Debug, tạo CSDL thử `Nova_T
 Chờ script kết thúc. Kết quả đúng của phiên bản hiện tại có dòng:
 
 ```text
-RESULT: PASS (60 checks)
+RESULT: PASS (70 checks)
 Evidence saved to ...\TestOutput
 ```
 
 Mở `TestOutput/verification.txt` để xem từng ca. Thư mục này còn có tám ảnh màn hình và CSV mẫu. Bộ kiểm tra mở form ngoài vùng màn hình; không thấy cửa sổ chính hiện lên trong lúc kiểm tra là hành vi dự kiến.
 
-Đây là bộ kiểm tra tùy chỉnh, được gọi qua `Program.cs` với tham số `--verify`. Test Explorer của Visual Studio không tự liệt kê 60 ca này. Chạy qua `Verify.ps1` để script chuẩn bị đúng CSDL thử.
+Bộ kiểm tra chạy qua `Verify.ps1` để chuẩn bị đúng CSDL thử.
 
 ## 5. Thử tay một luồng cơ bản
 
@@ -97,10 +97,10 @@ Xem [ma trận kiểm thử](KE_HOACH_KIEM_THU.md) để ghi ngày, người th�
 | Mã nguồn ba thành viên | Có GUI, BUS, DAL, DTO cho đăng nhập/học viên, khóa/lớp, đăng ký/điểm/thống kê |
 | CSDL | Có sáu bảng, khóa chính/ngoại, dữ liệu mẫu, script SQL và cơ chế khởi tạo |
 | Yêu cầu YC01–YC09 của nhóm | Có phần xử lý tương ứng; bộ hiện tại chạy qua các luồng chính |
-| Kiểm thử tự động | 60 ca gồm 45 ca chung và 15 ca bổ sung cho phần Đăng; log trong docs/images là bằng chứng đã lưu, TestOutput là kết quả lần bạn tự chạy |
+| Kiểm thử tự động | 70 ca. Nhật ký của bản nộp nằm trong `docs/images`, kết quả lần bạn tự chạy nằm trong `TestOutput` |
 | Tài liệu | Có README, phân tích yêu cầu, phân công theo file, ảnh sơ đồ phân công, hướng dẫn từng bước và ma trận kiểm thử |
 | Chưa có bằng chứng thử tay | Phím Enter/Esc thật, xác nhận xóa Yes/No, Save/Cancel của hộp thoại lưu CSV và mở Excel, đóng/mở ứng dụng sau đổi mật khẩu, chạy trên máy thứ hai |
-| Các ca biên chưa có ca tự động riêng | Ví dụ trùng mã khóa/lớp, số giờ/phí/sĩ số sai, giảm sĩ số dưới số đã đăng ký, đổi khóa của lớp có đăng ký, khôi phục vào lớp đầy/kết thúc, các mốc điểm 0/10 và dưới 5; xem chi tiết T09, T11, T15–T17 |
+| Các ca biên cần thử thêm | Trùng mã khóa/lớp, số giờ/phí/sĩ số sai, giảm sĩ số dưới số đã đăng ký và đổi khóa của lớp có đăng ký. Xem T09 và T11 |
 
 Đánh giá hiện tại: đủ cấu trúc và mã cho phạm vi cơ bản nhóm đã thống nhất, build và bộ tự động đạt. Cần hoàn thành các mục chưa thử trong ma trận trước khi ghi bài đã kiểm tra toàn bộ. Chưa có rubric cuối kỳ chính thức để xác nhận các yêu cầu ngoài bản phân tích của nhóm.
 
@@ -115,5 +115,3 @@ Xem [ma trận kiểm thử](KE_HOACH_KIEM_THU.md) để ghi ngày, người th�
 | Build không ghi được NovaCenter.exe | Đóng ứng dụng NovaCenter đang chạy rồi chạy lại |
 | Đăng nhập bằng mật khẩu mẫu không được sau khi đã đổi | Dùng mật khẩu đã đổi, vì chương trình không tự đặt lại mật khẩu khi khởi động |
 | Có dòng FAIL hoặc script báo lỗi | Đọc `TestOutput/verification.txt` nếu đã được tạo, gửi nguyên dòng FAIL/thông báo lỗi để xác định bước hỏng |
-
-Bản kiểm thử mới nằm trên nhánh `hoc-vien`. Nếu tải lại bản ZIP đã tạo trước đợt cập nhật hoặc xem nhánh `main`, số ca và tài liệu có thể còn là bản cũ.

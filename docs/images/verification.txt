@@ -57,5 +57,15 @@ PASS: Existing class can update dates and teacher while its original course is i
 PASS: Inactive course still rejects creation of a new class.
 PASS: Inactive course still rejects new enrollments in an existing class.
 PASS: Concurrent enrollment for the last seat admits exactly one student.
+PASS: The class accepts enrollment on its last day.
+PASS: Zero scores are accepted and classified as not passing.
+PASS: Scores of 10 are accepted and classified as passing.
+PASS: The report excludes canceled registrations and their tuition.
+PASS: A canceled registration cannot be restored when the class is full.
+PASS: A class past its end date rejects new enrollment even if marked Open.
+PASS: A class past its end date rejects restoration of a canceled registration.
+PASS: Rejected actions leave the existing registrations unchanged.
+PASS: The Ended status blocks enrollment before the scheduled end date.
+PASS: The Ended status blocks restoration before the scheduled end date.
 PASS: Reinitialization preserves newly created students and enrollments.
-RESULT: PASS (60 checks)
+RESULT: PASS (70 checks)

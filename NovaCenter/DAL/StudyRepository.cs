@@ -22,7 +22,8 @@ namespace NovaCenter.DAL
                 using (var command = Command(connection,transaction,@"
                     SELECT l.SiSoToiDa,k.HocPhi
                     FROM dbo.LopHoc l WITH(UPDLOCK,HOLDLOCK) JOIN dbo.KhoaHoc k ON l.KhoaHocId=k.Id
-                    WHERE l.Id=@id AND l.TrangThai<>N'Kết thúc' AND k.HoatDong=1",P("@id",classId)))
+                    WHERE l.Id=@id AND l.TrangThai<>N'Kết thúc'
+                        AND l.NgayKetThuc>=CAST(GETDATE() AS date) AND k.HoatDong=1",P("@id",classId)))
                 using (var reader = command.ExecuteReader())
                 {
                     if (!reader.Read()) throw new InvalidOperationException("Lớp đã kết thúc hoặc khóa học ngừng hoạt động.");
@@ -54,14 +55,16 @@ namespace NovaCenter.DAL
             Transaction((connection, transaction) =>
             {
                 int capacity;
-                string classStatus;
+                bool classEnded;
                 using (var command = Command(connection,transaction,@"
-                    SELECT SiSoToiDa,TrangThai FROM dbo.LopHoc WITH(UPDLOCK,HOLDLOCK) WHERE Id=@id",P("@id",classId)))
+                    SELECT SiSoToiDa,CAST(CASE WHEN TrangThai=N'Kết thúc'
+                        OR NgayKetThuc<CAST(GETDATE() AS date) THEN 1 ELSE 0 END AS bit)
+                    FROM dbo.LopHoc WITH(UPDLOCK,HOLDLOCK) WHERE Id=@id",P("@id",classId)))
                 using (var reader = command.ExecuteReader())
                 {
                     if (!reader.Read()) throw new InvalidOperationException("Lớp không còn tồn tại.");
                     capacity = reader.GetInt32(0);
-                    classStatus = reader.GetString(1);
+                    classEnded = reader.GetBoolean(1);
                 }
                 string old;
                 using (var command = Command(connection,transaction,
@@ -74,7 +77,7 @@ namespace NovaCenter.DAL
 
                 if (old == "Đã hủy" && status != "Đã hủy")
                 {
-                    if (classStatus == "Kết thúc") throw new InvalidOperationException("Không thể khôi phục đăng ký của lớp đã kết thúc.");
+                    if (classEnded) throw new InvalidOperationException("Không thể khôi phục đăng ký của lớp đã kết thúc.");
                     using (var command = Command(connection,transaction,@"
                         SELECT COUNT(*) FROM dbo.DangKy d JOIN dbo.HocVien h ON d.HocVienId=h.Id
                         JOIN dbo.LopHoc l ON d.LopHocId=l.Id JOIN dbo.KhoaHoc k ON l.KhoaHocId=k.Id

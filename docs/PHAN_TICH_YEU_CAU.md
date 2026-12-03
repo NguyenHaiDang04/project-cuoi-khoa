@@ -21,7 +21,7 @@ Trung tâm có các khóa tin học. Mỗi khóa mở nhiều lớp. Học viên
 | YC02 | Quản lý học viên | Thêm/sửa/xóa bản ghi hợp lệ, tìm theo mã/tên/điện thoại và chặn trùng mã |
 | YC03 | Quản lý khóa | Lưu mã, tên, thời lượng, học phí và trạng thái, số giờ dương và học phí không âm |
 | YC04 | Quản lý lớp | Chọn khóa hợp lệ, nhập giảng viên, ngày bắt đầu/kết thúc, sĩ số và trạng thái |
-| YC05 | Đăng ký học | Lưu học viên vào lớp, chặn trùng và lớp đầy, cập nhật trạng thái đăng ký |
+| YC05 | Đăng ký học | Lưu học viên vào lớp, chặn trùng, lớp đầy và lớp đã kết thúc, cập nhật trạng thái đăng ký |
 | YC06 | Quản lý kết quả | Điểm từ 0 đến 10, điểm TB đúng công thức và xếp loại đúng |
 | YC07 | Thống kê | Tổng hợp theo lớp, loại đăng ký đã hủy, giữ học phí tại thời điểm ghi danh |
 | YC08 | Xuất CSV | Xuất danh sách học viên, bảng điểm và báo cáo, đọc được tiếng Việt trong Excel |
@@ -42,6 +42,7 @@ Trung tâm có các khóa tin học. Mỗi khóa mở nhiều lớp. Học viên
 - HocVien, KhoaHoc và LopHoc có mã riêng, không trùng trong từng bảng.
 - Mỗi lớp thuộc một khóa. Ngày kết thúc từ ngày bắt đầu trở đi và sĩ số tối đa lớn hơn 0.
 - Một học viên có tối đa một dòng đăng ký cho mỗi lớp, kể cả đăng ký đã hủy.
+- Lớp đã qua ngày kết thúc hoặc có trạng thái Kết thúc sẽ chặn đăng ký mới và khôi phục. Có thể đăng ký trong ngày kết thúc nếu lớp vẫn mở hoặc đang học và còn chỗ.
 - Khi khôi phục đăng ký, chương trình kiểm tra lại trạng thái học viên, khóa/lớp và số chỗ.
 - Đăng ký có kết quả cần xóa kết quả trước khi hủy. Bản ghi đang được tham chiếu được bảo vệ bằng khóa ngoại.
 - Lớp đã có đăng ký giữ nguyên khóa học. Lớp cũ thuộc khóa ngừng hoạt động vẫn cập nhật được giảng viên, ngày học và trạng thái.

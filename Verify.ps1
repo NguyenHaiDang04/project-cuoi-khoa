@@ -9,10 +9,19 @@ Add-Type -AssemblyName System.Data
 
 if (-not $SkipBuild) {
     if (-not $MSBuild) {
-        $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+        $MSBuild = (Get-Command MSBuild.exe -ErrorAction SilentlyContinue).Source
+    }
+    if (-not $MSBuild) {
+        $vswhere = Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Microsoft Visual Studio\Installer\vswhere.exe'
         if (Test-Path -LiteralPath $vswhere) {
             $MSBuild = & $vswhere -latest -products '*' -requires Microsoft.Component.MSBuild -find 'MSBuild\Current\Bin\MSBuild.exe' |
                 Select-Object -First 1
+            if (-not $MSBuild) {
+                $MSBuild = & $vswhere -all -prerelease -products '*' -property installationPath |
+                    ForEach-Object { Join-Path $_ 'MSBuild\Current\Bin\MSBuild.exe' } |
+                    Where-Object { Test-Path -LiteralPath $_ } |
+                    Select-Object -First 1
+            }
         }
     }
     if (-not $MSBuild) { throw 'Install Visual Studio with .NET desktop development.' }

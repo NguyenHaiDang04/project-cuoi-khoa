@@ -299,6 +299,7 @@ namespace NovaCenter.Tests
             Check(studyService.Results(classId).Rows[0]["DiemTB"] == DBNull.Value,"Admin can delete a stored result.");
             CheckCatalogRules(course,classId);
             CheckConcurrentCapacity(course);
+            CheckEnrollmentRules(course);
             DatabaseInitializer.Ensure();
             Check(studentService.Students().Rows.Count == 5 && studyService.Registrations(classId).Rows.Count == 1,
                 "Reinitialization preserves newly created students and enrollments.");
@@ -396,6 +397,59 @@ namespace NovaCenter.Tests
                 Check(new[]{first.Result,second.Result}.Count(x => x) == 1 && studyService.Registrations(id).Rows.Count == 1,
                     "Concurrent enrollment for the last seat admits exactly one student.");
             }
+        }
+
+        private void CheckEnrollmentRules(int course)
+        {
+            DateTime today = (DateTime)Db.Read("SELECT CAST(GETDATE() AS date)").Rows[0][0];
+            var lesson = new ClassRoom
+            {
+                Code = "LICH-01", CourseId = course, Teacher = "Cô Lan",
+                StartDate = today.AddDays(-7), EndDate = today, Capacity = 1, Status = "Mở"
+            };
+            lesson.Id = trainingService.SaveClass(lesson);
+            int first = studyService.Enroll(1,lesson.Id);
+            Check(studyService.Registrations(lesson.Id).Rows.Count == 1,
+                "The class accepts enrollment on its last day.");
+
+            studyService.SaveResult(first,0,0,"Kiểm tra điểm thấp nhất");
+            DataRow result = studyService.Results(lesson.Id).Rows[0];
+            Check((decimal)result["DiemTB"] == 0m && (string)result["XepLoai"] == "Chưa đạt",
+                "Zero scores are accepted and classified as not passing.");
+            studyService.SaveResult(first,10,10,"Kiểm tra điểm cao nhất");
+            result = studyService.Results(lesson.Id).Rows[0];
+            Check((decimal)result["DiemTB"] == 10m && (string)result["XepLoai"] == "Đạt",
+                "Scores of 10 are accepted and classified as passing.");
+            studyService.DeleteResult(first);
+            studyService.ChangeStatus(first,lesson.Id,"Đã hủy");
+            DataRow report = studyService.Report().Rows.Cast<DataRow>().Single(row => (string)row["MaLop"] == lesson.Code);
+            Check((int)report["DangKy"] == 0 && (decimal)report["TongHocPhi"] == 0m,
+                "The report excludes canceled registrations and their tuition.");
+
+            int second = studyService.Enroll(2,lesson.Id);
+            Reject<InvalidOperationException>(() => studyService.ChangeStatus(first,lesson.Id,"Đang học"),
+                "A canceled registration cannot be restored when the class is full.");
+            studyService.ChangeStatus(second,lesson.Id,"Đã hủy");
+            studyService.ChangeStatus(first,lesson.Id,"Đang học");
+            studyService.ChangeStatus(first,lesson.Id,"Đã hủy");
+
+            lesson.EndDate = today.AddDays(-1);
+            trainingService.SaveClass(lesson);
+            Reject<InvalidOperationException>(() => studyService.Enroll(3,lesson.Id),
+                "A class past its end date rejects new enrollment even if marked Open.");
+            Reject<InvalidOperationException>(() => studyService.ChangeStatus(first,lesson.Id,"Đang học"),
+                "A class past its end date rejects restoration of a canceled registration.");
+            DataTable registrations = studyService.Registrations(lesson.Id);
+            Check(registrations.Rows.Count == 2 && registrations.Rows.Cast<DataRow>().All(row => (string)row["TrangThai"] == "Đã hủy"),
+                "Rejected actions leave the existing registrations unchanged.");
+
+            lesson.EndDate = today.AddDays(1);
+            lesson.Status = "Kết thúc";
+            trainingService.SaveClass(lesson);
+            Reject<InvalidOperationException>(() => studyService.Enroll(3,lesson.Id),
+                "The Ended status blocks enrollment before the scheduled end date.");
+            Reject<InvalidOperationException>(() => studyService.ChangeStatus(first,lesson.Id,"Đang học"),
+                "The Ended status blocks restoration before the scheduled end date.");
         }
 
         private static int Scalar(string sql) => Convert.ToInt32(Db.Read(sql).Rows[0][0]);

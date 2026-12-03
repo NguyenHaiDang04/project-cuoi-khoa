@@ -8,9 +8,7 @@ Tài liệu này đối chiếu yêu cầu nhóm đã thống nhất, không ph�
 - **Thử tay** nghĩa là cần thao tác trực tiếp theo bảng dưới, ghi ngày, người thử, dữ liệu và kết quả.
 - Một dòng có thể chứa nhiều điều kiện. Dòng nào chưa có bằng chứng cho tất cả điều kiện thì chưa kết luận toàn bộ dòng Đạt.
 
-60 ca tự động hiện có không thay thế các mục thử tay như hộp thoại xác nhận xóa, chọn nơi lưu tệp và chạy trên máy khác.
-
-Phiên kiểm tra bổ sung trên nhánh `hoc-vien` đã build cấu hình Debug thành công, chạy trên Windows với .NET Framework 4.8 và SQL Server LocalDB. Kết quả **60/60 PASS**, gồm 45 ca chung và 15 ca bổ sung cho phần của Đăng. Các mục thử tay chưa được ghi nhận hoàn thành trong phiên này.
+Bản nộp đạt **70/70 ca tự động** trên Windows với .NET Framework 4.8 và SQL Server LocalDB. Các mục thử tay vẫn được ghi riêng trong bảng dưới.
 
 ## 2. Chuẩn bị
 
@@ -38,9 +36,9 @@ Phiên kiểm tra bổ sung trên nhánh `hoc-vien` đã build cấu hình Debug
 | T12 | Đạt | Ngừng khóa, sửa giảng viên/ngày lớp cũ; thử tạo lớp mới; xóa lớp và khóa chưa dùng | Lớp cũ cập nhật được; lớp mới bị chặn; xóa đúng quan hệ | Tự động |
 | T13 | Hải | Đăng ký HVDEMO, đăng ký lại cùng lớp | Lưu lần đầu và chặn trùng | Tự động |
 | T14 | Hải | Lớp sĩ số 2, thêm người thứ ba; hai lượt cùng chiếm suất cuối | Không vượt sĩ số, lượt bị chặn không để lại đăng ký thừa | Tự động kiểm tra lớp đầy và tranh suất cuối |
-| T15 | Hải | Hủy/khôi phục đăng ký; nhập điểm rồi thử hủy | Khôi phục khi hợp lệ, đăng ký có điểm bị chặn hủy | Tự động. Thử tay khôi phục khi lớp đã đầy hoặc kết thúc |
-| T16 | Hải | Nhập 8/9, thử điểm ngoài 0–10; xóa điểm bằng admin | TB 8,60 và Đạt; điểm sai bị chặn; xóa điểm hợp lệ | Tự động kiểm tra 8/9, điểm >10 và xóa điểm. Thử tay mốc 0/10 và TB dưới 5 |
-| T17 | Hải | Đổi học phí khóa sau đăng ký, xem báo cáo theo lớp | Đăng ký cũ giữ giá; tổng đúng; đăng ký hủy không tính vào tổng | Tự động kiểm tra giữ giá và báo cáo mẫu. Thử tay đối chiếu tổng sau hủy |
+| T15 | Hải | Hủy và khôi phục. Thử khi lớp đầy, hết hạn theo ngày hoặc đã đặt trạng thái Kết thúc. Nhập điểm rồi thử hủy | Chỉ khôi phục khi hợp lệ. Đăng ký mới còn được nhận trong ngày kết thúc. Đăng ký có điểm bị chặn hủy | Tự động kiểm tra các trường hợp này và trạng thái dữ liệu sau khi bị từ chối |
+| T16 | Hải | Nhập 8/9, thử điểm 0 và 10, thử điểm ngoài giới hạn, xóa điểm bằng admin | TB 8,60 và Đạt, điểm 0 Chưa đạt, điểm 10 Đạt. Điểm sai bị chặn | Tự động kiểm tra 8/9, mốc 0/10, điểm >10 và xóa điểm |
+| T17 | Hải | Đổi học phí khóa sau đăng ký, xem báo cáo và thử hủy đăng ký | Đăng ký cũ giữ giá. Đăng ký hủy và học phí tương ứng được loại khỏi tổng | Tự động |
 | T18 | Hải | Xuất CSV, chọn thư mục, mở tệp, thử hủy Save | Có tệp đúng tiếng Việt; bấm hủy không tạo tệp | Tự động kiểm tra nội dung bộ xuất và dấu nháy/dấu phẩy. Thử tay hộp thoại Save, hủy và mở Excel |
 | T19 | Đăng | Đăng nhập nhân viên; thử mật khẩu cũ sai, mật khẩu mới ngắn, xác nhận sai rồi đổi đúng; khởi tạo tài khoản mẫu lần nữa | Nhân viên không xóa được; mật khẩu sai bị chặn; mật khẩu mới còn hiệu lực sau khởi tạo lại | Tự động. Thử tay đóng/mở toàn bộ ứng dụng và đăng nhập bằng mật khẩu mới |
 | T20 | Cả nhóm | Khởi tạo CSDL lần nữa sau khi có dữ liệu mới | Dữ liệu và mật khẩu đã đổi giữ nguyên | Tự động |
@@ -55,7 +53,7 @@ Phiên kiểm tra bổ sung trên nhánh `hoc-vien` đã build cấu hình Debug
 - **Sẵn sàng bàn giao nội bộ** khi ba người chạy được module và các lỗi quan trọng đã xử lý.
 - **Sẵn sàng nộp theo yêu cầu lớp** cần đối chiếu thêm hướng dẫn/rubric giảng viên nếu có, hoàn thiện T21 và các mục thử tay trong bảng.
 
-Không quy đổi 60/60 ca tự động thành điểm thi hay kết luận mọi tình huống đều đã được kiểm tra.
+Kết quả kiểm thử dùng để đối chiếu các tình huống trong bảng.
 
 ## 5. Mẫu ghi kết quả thử tay
 
