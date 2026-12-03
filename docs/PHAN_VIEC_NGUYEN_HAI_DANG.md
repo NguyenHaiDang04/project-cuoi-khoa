@@ -51,7 +51,7 @@ Mã kiểm tra nằm tại [DangVerification.cs](../NovaCenter/Tests/DangVerific
 | 14 | Đổi mật khẩu với mật khẩu hiện tại sai | Báo lỗi |
 | 15 | Đổi sang mật khẩu mới chỉ có ba ký tự | Báo lỗi độ dài |
 
-Toàn bộ bộ kiểm tra đạt **60/60 PASS** trên Windows, .NET Framework 4.8 và SQL Server LocalDB. Bao gồm các ca chung về đăng nhập, thêm/sửa/xóa, phân quyền và đổi mật khẩu đúng. [Nhật ký thực tế](images/verification.txt).
+Bản nộp đạt **70/70 ca tự động** trên Windows với .NET Framework 4.8 và SQL Server LocalDB. Các ca của Đăng nằm trong cùng bộ kiểm tra. [Nhật ký thực tế](images/verification.txt)
 
 ## 4. Cách chạy và thực hành lại
 
