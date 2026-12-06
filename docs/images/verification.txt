@@ -7,6 +7,35 @@ PASS: Login button authenticates the seeded admin.
 PASS: SQL-like username does not bypass authentication.
 PASS: Seeded students, courses and classes can be read through BUS (4/3/3).
 PASS: Admin workspace loads the seven training and password tabs.
+PASS: Minimum-size layout keeps the table and action button visible: tabStudents
+PASS: Minimum-size layout keeps the table and action button visible: tabCourses
+PASS: Minimum-size layout keeps the table and action button visible: tabClasses
+PASS: Minimum-size layout keeps the table and action button visible: tabEnrollments
+PASS: Minimum-size layout keeps the table and action button visible: tabResults
+PASS: Search toolbar button is fully visible: btnSearch
+PASS: Search toolbar button is fully visible: btnExportStudents
+PASS: Search toolbar button is fully visible: btnNewStudent
+PASS: All page buttons fit at 1120x720: tabStudents
+PASS: All page buttons fit at 1120x720: tabCourses
+PASS: All page buttons fit at 1120x720: tabClasses
+PASS: All page buttons fit at 1120x720: tabEnrollments
+PASS: All page buttons fit at 1120x720: tabResults
+PASS: All page buttons fit at 1120x720: tabReports
+PASS: All page buttons fit at 1120x720: tabPassword
+PASS: All page buttons fit at 1366x768: tabStudents
+PASS: All page buttons fit at 1366x768: tabCourses
+PASS: All page buttons fit at 1366x768: tabClasses
+PASS: All page buttons fit at 1366x768: tabEnrollments
+PASS: All page buttons fit at 1366x768: tabResults
+PASS: All page buttons fit at 1366x768: tabReports
+PASS: All page buttons fit at 1366x768: tabPassword
+PASS: All page buttons fit at 1600x900: tabStudents
+PASS: All page buttons fit at 1600x900: tabCourses
+PASS: All page buttons fit at 1600x900: tabClasses
+PASS: All page buttons fit at 1600x900: tabEnrollments
+PASS: All page buttons fit at 1600x900: tabResults
+PASS: All page buttons fit at 1600x900: tabReports
+PASS: All page buttons fit at 1600x900: tabPassword
 PASS: Create student from the WinForms editor.
 PASS: Edit existing student and reload persisted address.
 PASS: Student search uses literal parameters.
@@ -67,5 +96,19 @@ PASS: A class past its end date rejects restoration of a canceled registration.
 PASS: Rejected actions leave the existing registrations unchanged.
 PASS: The Ended status blocks enrollment before the scheduled end date.
 PASS: The Ended status blocks restoration before the scheduled end date.
+PASS: Feedback rejects a blank title without inserting a row.
+PASS: Feedback rejects an unsupported feedback type.
+PASS: Feedback rejects images exceeding 5 MB.
+PASS: Feedback rejects bytes that are not a readable image.
+PASS: Staff sees only their feedback; admin sees all submissions.
+PASS: Feedback attachment is persisted byte-for-byte in SQL Server.
+PASS: Staff cannot read another account's feedback or attachment.
+PASS: Staff cannot change feedback processing status.
+PASS: Admin status updates are visible to the submitting employee.
+PASS: Feedback status is checked before updating SQL.
+PASS: Feedback dialog submits through BUS and resets inputs only after success.
+PASS: Admin inbox loads persisted feedback from all users.
+PASS: Selecting an inbox row displays its full description.
+PASS: Reinitialization preserves feedback and image attachments.
 PASS: Reinitialization preserves newly created students and enrollments.
-RESULT: PASS (70 checks)
+RESULT: PASS (113 checks)

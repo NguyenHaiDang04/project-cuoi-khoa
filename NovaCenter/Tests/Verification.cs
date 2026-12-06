@@ -91,6 +91,7 @@ namespace NovaCenter.Tests
                 login.Show();
                 Application.DoEvents();
                 Wait(login.ReadyTask);
+                Capture(login,"01_login_ready.png");
                 Button button = Get<Button>(login,"btnLogin");
                 Check(button.Enabled && login.AcceptButton == button && login.CancelButton == Get<Button>(login,"btnExit"),
                     "Login initializes SQL, Enter is Login, Escape is Exit.");
@@ -135,7 +136,9 @@ namespace NovaCenter.Tests
             Check(Find<DataGridView>("gridStudents").Rows.Count == 4
                 && Find<TabControl>("tabs").TabPages.Count == 7,
                 "Admin workspace loads the seven training and password tabs.");
+            Select("gridStudents","Id",1);
             Capture(form,"02_students.png");
+            CheckWorkspaceLayout();
 
             Tab("tabStudents");
             Click("btnNewStudent");
@@ -300,6 +303,7 @@ namespace NovaCenter.Tests
             CheckCatalogRules(course,classId);
             CheckConcurrentCapacity(course);
             CheckEnrollmentRules(course);
+            CheckFeedback(staff);
             DatabaseInitializer.Ensure();
             Check(studentService.Students().Rows.Count == 5 && studyService.Registrations(classId).Rows.Count == 1,
                 "Reinitialization preserves newly created students and enrollments.");

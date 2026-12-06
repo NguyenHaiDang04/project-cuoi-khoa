@@ -18,7 +18,11 @@ namespace NovaCenter.GUI
         public Task ReadyTask { get; private set; } = Task.CompletedTask;
         public Task LoginTask { get; private set; } = Task.CompletedTask;
 
-        public LoginForm() { InitializeComponent(); }
+        public LoginForm()
+        {
+            InitializeComponent();
+            Branding.Apply(this, brandLogo);
+        }
 
         private void FormShown(object sender, EventArgs e) { ReadyTask = InitializeAsync(); }
         private void RetryClick(object sender, EventArgs e) { ReadyTask = InitializeAsync(); }

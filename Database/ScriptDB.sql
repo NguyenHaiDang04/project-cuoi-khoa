@@ -1,4 +1,4 @@
-USE master;
+﻿USE master;
 GO
 IF DB_ID(N'NovaCenterDB') IS NULL EXEC(N'CREATE DATABASE [NovaCenterDB]');
 GO
@@ -85,6 +85,27 @@ BEGIN
     INSERT dbo.KetQua(DangKyId,DiemQuaTrinh,DiemCuoiKy,GhiChu) VALUES
     (1,8,9,N'Tham gia đầy đủ'),(2,7,8,N'');
 END;
+
+-- Additive upgrade: keep existing accounts and training data.
+IF OBJECT_ID(N'dbo.GopY', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.GopY (
+        Id int IDENTITY PRIMARY KEY,
+        TaiKhoanId int NOT NULL REFERENCES dbo.TaiKhoan(Id),
+        Loai nvarchar(30) NOT NULL CHECK (Loai IN (N'Báo lỗi',N'Góp ý cải thiện')),
+        ChucNang nvarchar(50) NOT NULL,
+        TieuDe nvarchar(150) NOT NULL,
+        NoiDung nvarchar(4000) NOT NULL,
+        TenAnh nvarchar(150) NOT NULL DEFAULT N'',
+        Anh varbinary(max) NULL,
+        NgayGui datetime2 NOT NULL DEFAULT SYSDATETIME(),
+        TrangThai nvarchar(20) NOT NULL DEFAULT N'Mới'
+            CHECK (TrangThai IN (N'Mới',N'Đang xử lý',N'Đã xử lý')),
+        CHECK (DATALENGTH(Anh) <= 5242880)
+    );
+    CREATE INDEX IX_GopY_TaiKhoan ON dbo.GopY(TaiKhoanId,Id);
+END;
+
 COMMIT TRANSACTION;
 GO
 -- Chạy ứng dụng lần đầu để khởi tạo tài khoản mẫu đã băm mật khẩu.

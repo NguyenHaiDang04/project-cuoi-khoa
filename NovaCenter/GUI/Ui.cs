@@ -38,6 +38,7 @@ namespace NovaCenter.GUI
         {
             label.Text = text;
             label.ForeColor = error ? Color.Firebrick : Color.DarkGreen;
+            label.BackColor = error ? Color.FromArgb(255, 237, 235) : Color.FromArgb(230, 246, 239);
         }
 
         public static bool Required(ErrorProvider errors, params TextBox[] fields)
@@ -82,6 +83,7 @@ namespace NovaCenter.GUI
                 DataGridViewColumn c = grid.Columns[i];
                 if (i < headers.Length) c.HeaderText = headers[i];
                 if (c.Name == "Id" || c.Name.EndsWith("Id")) c.Visible = false;
+                c.MinimumWidth = 70;
                 if (c.ValueType == typeof(DateTime)) c.DefaultCellStyle.Format = "dd/MM/yyyy";
                 if (c.ValueType == typeof(decimal)) c.DefaultCellStyle.Format = "N2";
             }
