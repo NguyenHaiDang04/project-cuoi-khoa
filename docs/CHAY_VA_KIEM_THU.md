@@ -1,117 +1,60 @@
-# CÁCH CHẠY CHƯƠNG TRÌNH VÀ KIỂM THỬ
+﻿# HƯỚNG DẪN CHẠY VÀ KIỂM THỬ
 
-## 1. Cần tải những gì?
+## 1. Yêu cầu máy
 
-Tải toàn bộ [repo của nhóm](https://github.com/NguyenHaiDang04/project-cuoi-khoa) từ nhánh `main`. Chọn **Code → Download ZIP**, giải nén rồi mở thư mục có `NovaCenter.sln`.
+- Windows và Visual Studio 2022, workload .NET desktop development.
+- .NET Framework 4.8 Developer Pack.
+- SQL Server Express LocalDB, instance (localdb)\MSSQLLocalDB.
 
-Nếu đang xem thư mục `NovaCenter` trên GitHub, trở về thư mục gốc của repo một cấp. Solution, Database và script kiểm thử nằm ở cấp cha.
+SSMS là công cụ quản lý CSDL; cài SSMS không thay thế việc cài SQL Server/LocalDB.
 
-```text
-Thư mục gốc repo/
-├── NovaCenter.sln              ← mở bằng Visual Studio
-├── Verify.ps1                  ← chạy bộ kiểm thử tự động
-├── README.md
-├── Database/
-│   ├── ScriptDB.sql
-│   └── Schema.sql
-├── NovaCenter/
-│   ├── NovaCenter.csproj
-│   ├── Program.cs
-│   ├── App.config
-│   ├── GUI/                    ← Form và Designer.cs
-│   ├── BUS/
-│   ├── DAL/
-│   ├── DTO/
-│   └── Tests/                  ← mã kiểm tra, được Verify.ps1 gọi
-└── docs/
-```
+## 2. Mở đúng project
 
-Chỉ tải các file `.cs` trong thư mục con sẽ thiếu project, cấu hình và script CSDL. Các thư mục `.vs`, `bin`, `obj` được tạo khi mở/build, không cần đưa lên GitHub. Form hiện tại không dùng tài nguyên trong `.resx`, nên không cần file đó để build. `Program.cs`, `.csproj`, `.sln` và hai file `Designer.cs` đã có.
+Tải toàn bộ repository, không tải riêng thư mục chứa các file .cs. Mở NovaCenter.sln ở thư mục gốc. Project cần các thư mục Database, NovaCenter và tệp App.config.
 
-## 2. Chuẩn bị máy
+Trong Visual Studio, chọn NovaCenter làm Startup Project, Build Solution rồi F5. Nếu cần, chuyển cấu hình sang Release. Đóng phiên app cũ trước khi build lại cùng cấu hình để tránh file exe đang bị sử dụng.
 
-- Windows và Visual Studio có workload **.NET desktop development**.
-- .NET Framework 4.8 Developer Pack/targeting pack.
-- SQL Server Express LocalDB với instance `(localdb)\MSSQLLocalDB` để dùng cấu hình mặc định và chạy bộ kiểm thử.
+Với CSDL mới, đăng nhập admin/Admin@123 hoặc nhanvien/Nova@123. Tài khoản đã đổi mật khẩu dùng mật khẩu mới.
 
-Chương trình dùng C# và .NET Framework 4.8. Mở solution bằng Visual Studio để build ứng dụng WinForms này.
+## 3. CSDL
 
-## 3. Chạy form để tự bấm kiểm tra
+Chương trình tự tạo NovaCenterDB và dữ liệu mẫu khi LocalDB hoạt động. Khi nâng cấp, script chỉ bổ sung bảng chưa có, không xóa dữ liệu cũ.
 
-1. Mở `NovaCenter.sln`. Trên máy hiện tại, file nằm tại `D:\G\laptrinhnet\NovaCenter\NovaCenter.sln`.
-2. Trong Solution Explorer, bấm phải project **NovaCenter → Set as Startup Project** nếu chưa được chọn.
-3. Chọn **Build → Build Solution**. Nếu báo thiếu framework thì bổ sung .NET Framework 4.8 targeting pack trong Visual Studio Installer.
-4. Nhấn **F5** hoặc **Ctrl+F5**. Chờ màn hình đăng nhập báo kết nối CSDL sẵn sàng.
-5. Với CSDL mới, dùng `admin` / `Admin@123`. Nhân viên dùng `nhanvien` / `Nova@123`. Nếu đã đổi mật khẩu, dùng mật khẩu đã đổi.
-6. Thử các tab Học viên, Khóa học, Lớp học, Đăng ký học, Kết quả học tập, Thống kê và Đổi mật khẩu.
+Nếu dùng SQL Server khác, sửa chuỗi kết nối trong NovaCenter/App.config. Có thể chạy Database/ScriptDB.sql trong SSMS trước khi mở chương trình. Tài khoản mẫu được khởi tạo bằng chương trình để mật khẩu được băm trước khi lưu.
 
-Chương trình tự tạo `NovaCenterDB`, các bảng và dữ liệu mẫu trong lần chạy đầu. Không phải tạo CSDL bằng tay khi LocalDB và quyền kết nối hoạt động. Nếu dùng SQL Server khác, sửa chuỗi kết nối trong `NovaCenter/App.config` rồi build lại; bộ kiểm thử tự động vẫn yêu cầu LocalDB.
+## 4. Kiểm thử tự động
 
-## 4. Chạy kiểm thử tự động
-
-Đóng cửa sổ NovaCenter đang chạy trước khi build lại. Mở PowerShell và chạy hai dòng sau trên máy hiện tại:
+Mở PowerShell tại thư mục có NovaCenter.sln:
 
 ```powershell
-Set-Location -LiteralPath 'D:\G\laptrinhnet\NovaCenter'
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Verify.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Verify.ps1 -Configuration Release
 ```
 
-Nếu dùng bản tải từ GitHub, thay đường dẫn ở dòng đầu bằng thư mục vừa giải nén có `Verify.ps1` và `NovaCenter.sln`. Tùy chọn ExecutionPolicy trong lệnh chỉ áp dụng cho tiến trình PowerShell vừa mở.
-
-Script sẽ tự tìm MSBuild, build cấu hình Debug, tạo CSDL thử `Nova_Test_...`, chạy các thao tác form/BUS và đối chiếu dữ liệu SQL. Sau đó script dọn CSDL thử và lưu bằng chứng vào `TestOutput`. CSDL chạy thường `NovaCenterDB` được giữ riêng.
-
-Chờ script kết thúc. Kết quả đúng của phiên bản hiện tại có dòng:
+Kết quả bản hiện tại:
 
 ```text
-RESULT: PASS (70 checks)
-Evidence saved to ...\TestOutput
+RESULT: PASS (113 checks)
 ```
 
-Mở `TestOutput/verification.txt` để xem từng ca. Thư mục này còn có tám ảnh màn hình và CSV mẫu. Bộ kiểm tra mở form ngoài vùng màn hình; không thấy cửa sổ chính hiện lên trong lúc kiểm tra là hành vi dự kiến.
+Kết quả, ảnh màn hình và CSV nằm trong TestOutput. Script dùng CSDL Nova_Test_ riêng; không chạy các ca thay đổi dữ liệu trên NovaCenterDB thường dùng.
 
-Bộ kiểm tra chạy qua `Verify.ps1` để chuẩn bị đúng CSDL thử.
+## 5. Kiểm tra trực tiếp
 
-## 5. Thử tay một luồng cơ bản
-
-Dùng mã chưa tồn tại. Các thao tác tại đây ghi vào CSDL chạy thường, khác với dữ liệu tự động.
-
-| Bước | Thao tác | Kết quả cần thấy |
-|---|---|---|
-| 1 | Bỏ trống đăng nhập, sau đó thử sai và đúng mật khẩu | Trống có ErrorProvider, sai bị chặn, đúng mở màn hình chính |
-| 2 | Tab Học viên: Nhập mới, nhập HVDEMO, Nguyễn Minh Anh, 15/05/2004, Nam, 0901234567 rồi Lưu | Xuất hiện học viên mới |
-| 3 | Tìm HVDEMO, chọn dòng, sửa địa chỉ rồi Lưu | Tìm lại thấy địa chỉ mới |
-| 4 | Nhập mới, thêm trùng HVDEMO | Báo trùng và không tăng số dòng |
-| 5 | Tạo khóa DEMO, 30 giờ, học phí 1.000.000 đ; tạo lớp DEMO-01, chọn khóa DEMO, ngày kết thúc sau ngày bắt đầu, sĩ số 2 | Khóa và lớp được lưu đúng liên kết |
-| 6 | Đăng ký HVDEMO vào DEMO-01, sau đó đăng ký lại | Lần đầu thành công, lần sau bị chặn trùng |
-| 7 | Đăng ký học viên thứ hai, sau đó thử người thứ ba | Người thứ ba bị chặn do lớp đầy |
-| 8 | Chọn HVDEMO trong bảng kết quả của DEMO-01, nhập 8 và 9 | Điểm TB 8,60, xếp loại Đạt |
-| 9 | Xem thống kê và xuất CSV | Lớp có hai đăng ký hiệu lực, tổng học phí 2.000.000 đ; CSV đọc được tiếng Việt |
-
-Xem [ma trận kiểm thử](KE_HOACH_KIEM_THU.md) để ghi ngày, người thực hiện và kết quả thật cho các bước thử tay.
-
-## 6. Đã đủ phần nào, còn thiếu bằng chứng nào?
-
-| Hạng mục | Đối chiếu hiện tại |
+| Thao tác | Kết quả cần thấy |
 |---|---|
-| File chạy, Form và Designer | Có solution, project, Program, App.config, LoginForm/MainForm và Designer tương ứng |
-| Mã nguồn ba thành viên | Có GUI, BUS, DAL, DTO cho đăng nhập/học viên, khóa/lớp, đăng ký/điểm/thống kê |
-| CSDL | Có sáu bảng, khóa chính/ngoại, dữ liệu mẫu, script SQL và cơ chế khởi tạo |
-| Yêu cầu YC01–YC09 của nhóm | Có phần xử lý tương ứng; bộ hiện tại chạy qua các luồng chính |
-| Kiểm thử tự động | 70 ca. Nhật ký của bản nộp nằm trong `docs/images`, kết quả lần bạn tự chạy nằm trong `TestOutput` |
-| Tài liệu | Có README, phân tích yêu cầu, phân công theo file, ảnh sơ đồ phân công, hướng dẫn từng bước và ma trận kiểm thử |
-| Chưa có bằng chứng thử tay | Phím Enter/Esc thật, xác nhận xóa Yes/No, Save/Cancel của hộp thoại lưu CSV và mở Excel, đóng/mở ứng dụng sau đổi mật khẩu, chạy trên máy thứ hai |
-| Các ca biên cần thử thêm | Trùng mã khóa/lớp, số giờ/phí/sĩ số sai, giảm sĩ số dưới số đã đăng ký và đổi khóa của lớp có đăng ký. Xem T09 và T11 |
+| Đăng nhập sai | Báo lỗi, vẫn ở màn hình đăng nhập |
+| Thêm HVDEMO, sửa điện thoại, tìm lại | Dữ liệu được lưu và tra cứu đúng |
+| Thêm lại cùng mã | Bị chặn trùng |
+| Tạo khóa và lớp | Chọn được khóa, ngày và sĩ số hợp lệ |
+| Đăng ký vào lớp đầy/kết thúc | Bị từ chối |
+| Nhập điểm 8 và 9 | Điểm TB 8,60, Đạt |
+| Xuất CSV, mở bằng Excel | Đọc được tiếng Việt và số liệu |
+| Gửi góp ý kèm ảnh | Có trong danh sách, quản trị viên đọc được |
+| Thu nhỏ từng trang | Nút không bị cắt, bảng có thanh cuộn khi cần |
 
-Đánh giá hiện tại: đủ cấu trúc và mã cho phạm vi cơ bản nhóm đã thống nhất, build và bộ tự động đạt. Cần hoàn thành các mục chưa thử trong ma trận trước khi ghi bài đã kiểm tra toàn bộ. Chưa có rubric cuối kỳ chính thức để xác nhận các yêu cầu ngoài bản phân tích của nhóm.
+## 6. Lỗi thường gặp
 
-## 7. Khi chạy bị lỗi
-
-| Biểu hiện | Cách xử lý |
-|---|---|
-| Không tìm thấy `Verify.ps1` hoặc solution | Chuyển về thư mục gốc repo, kiểm tra đã giải nén toàn bộ |
-| `Install Visual Studio with .NET desktop development` | Bổ sung workload trong Visual Studio Installer; script cần MSBuild |
-| Build báo thiếu reference assemblies `.NETFramework,Version=v4.8` | Bổ sung targeting pack .NET Framework 4.8 |
-| Không kết nối được LocalDB | Kiểm tra đã cài SQL Server Express LocalDB và có instance MSSQLLocalDB; cài SQL Server/SSMS riêng chưa đồng nghĩa đã có LocalDB |
-| Build không ghi được NovaCenter.exe | Đóng ứng dụng NovaCenter đang chạy rồi chạy lại |
-| Đăng nhập bằng mật khẩu mẫu không được sau khi đã đổi | Dùng mật khẩu đã đổi, vì chương trình không tự đặt lại mật khẩu khi khởi động |
-| Có dòng FAIL hoặc script báo lỗi | Đọc `TestOutput/verification.txt` nếu đã được tạo, gửi nguyên dòng FAIL/thông báo lỗi để xác định bước hỏng |
+- Thiếu framework: cài .NET Framework 4.8 Developer Pack.
+- Không kết nối CSDL: kiểm tra LocalDB và App.config, sau đó bấm Kết nối lại.
+- Không ghi đè được exe: đóng app đang chạy, hoặc build cấu hình Release riêng.
+- Bị từ chối xóa: kiểm tra quyền quản trị viên và dữ liệu đang được bảng khác tham chiếu.

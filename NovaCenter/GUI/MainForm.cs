@@ -27,18 +27,20 @@ namespace NovaCenter.GUI
             trainingService = new TrainingService(session);
             studyService = new StudyService(session);
             InitializeComponent();
+            ConfigureWorkspace();
+            Branding.Apply(this, brandLogo);
         }
 
         private void MainFormLoad(object sender, EventArgs e) => Run(lblMessage, () =>
         {
-            lblUser.Text = "NOVA  |  " + session.FullName + "  |  " + (session.IsAdmin ? "Quản trị viên" : "Nhân viên");
+            lblUser.Text = session.FullName + " • " + (session.IsAdmin ? "Quản trị viên" : "Nhân viên");
             cboGender.Items.AddRange(new[] { "Nam","Nữ","Khác" });
             cboClassStatus.Items.AddRange(TrainingService.ClassStates);
             cboEnrollmentStatus.Items.AddRange(StudyService.RegistrationStates);
             dtBirth.MaxDate = DateTime.Today.AddDays(-1);
             btnDeleteStudent.Enabled = btnDeleteCourse.Enabled = btnDeleteClass.Enabled = btnDeleteResult.Enabled = session.IsAdmin;
             LoadAll();
-            Notice(lblMessage,"Chọn tab để quản lý học viên và hoạt động đào tạo.");
+            Notice(lblMessage,"Chọn chức năng ở menu bên trái để bắt đầu.");
         });
 
         private void LoadAll()
@@ -89,6 +91,8 @@ namespace NovaCenter.GUI
             Grid(gridStudents,rows,"Id","Mã HV","Họ tên","Ngày sinh","Giới tính","Điện thoại","Email","Địa chỉ","Hoạt động");
             gridStudents.Columns["HoTen"].FillWeight = 170;
             gridStudents.Columns["Email"].FillWeight = 155;
+            gridStudents.Columns["Email"].Visible = false;
+            gridStudents.Columns["DiaChi"].Visible = false;
         }
 
         private void ReloadClick(object sender, EventArgs e) => Run(lblMessage, () =>

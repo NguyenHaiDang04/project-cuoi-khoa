@@ -1,5 +1,7 @@
 param(
     [switch]$SkipBuild,
+    [ValidateSet('Debug','Release')]
+    [string]$Configuration = 'Debug',
     [string]$OutputDirectory = (Join-Path $PSScriptRoot 'TestOutput'),
     [string]$MSBuild
 )
@@ -25,11 +27,11 @@ if (-not $SkipBuild) {
         }
     }
     if (-not $MSBuild) { throw 'Install Visual Studio with .NET desktop development.' }
-    & $MSBuild (Join-Path $PSScriptRoot 'NovaCenter.sln') /t:Build /p:Configuration=Debug /v:minimal /nologo
+    & $MSBuild (Join-Path $PSScriptRoot 'NovaCenter.sln') /t:Build "/p:Configuration=$Configuration" /v:minimal /nologo
     if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
 }
 
-$exe = Join-Path $PSScriptRoot 'NovaCenter\bin\Debug\NovaCenter.exe'
+$exe = Join-Path $PSScriptRoot "NovaCenter\bin\$Configuration\NovaCenter.exe"
 if (-not (Test-Path -LiteralPath $exe)) { throw 'Build the application before verification.' }
 $taskOutput = [IO.Path]::GetFullPath($OutputDirectory)
 [void][IO.Directory]::CreateDirectory($taskOutput)
