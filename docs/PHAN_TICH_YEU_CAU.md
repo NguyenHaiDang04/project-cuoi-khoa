@@ -1,95 +1,60 @@
-# PHÂN TÍCH YÊU CẦU ĐỀ TÀI NOVA
+﻿# PHÂN TÍCH YÊU CẦU
 
 ## 1. Bài toán
 
-Trung tâm có các khóa tin học. Mỗi khóa mở nhiều lớp. Học viên đăng ký lớp và được lưu kết quả sau khi học. Nhân viên cần tra cứu danh sách, cập nhật thông tin và tổng hợp số liệu theo lớp.
-
-Ứng dụng được thực hiện bằng WinForms, dùng SQL Server để lưu dữ liệu. Phạm vi phù hợp với nhóm ba sinh viên, mỗi người phụ trách hai bảng và module liên quan.
+Trung tâm Tin học Nova mở nhiều khóa và lớp. Nhân viên cần quản lý hồ sơ học viên, ghi danh vào lớp, lưu kết quả và tổng hợp tình hình đào tạo. Phần mềm xây dựng trên C# WinForms và SQL Server.
 
 ## 2. Người dùng
 
-| Người dùng | Quyền sử dụng |
+| Vai trò | Quyền |
 |---|---|
-| Quản trị viên | Đăng nhập, quản lý dữ liệu đào tạo, xóa bản ghi hợp lệ và đổi mật khẩu |
-| Nhân viên | Đăng nhập, thêm/sửa/xem dữ liệu đào tạo, xuất CSV và đổi mật khẩu |
+| Quản trị viên | Quản lý nghiệp vụ, xóa bản ghi hợp lệ, đổi mật khẩu, đọc mọi phản hồi và cập nhật trạng thái |
+| Nhân viên | Xem/thêm/sửa dữ liệu đào tạo, đăng ký, nhập điểm, xuất CSV, đổi mật khẩu và xem phần phản hồi mình gửi |
 
-## 3. Yêu cầu chức năng và điều kiện chấp nhận
+Quyền được kiểm tra tại BUS; chỉ ẩn hoặc khóa nút trên giao diện chưa đủ để thay thế kiểm tra quyền.
 
-| Mã | Yêu cầu | Điều kiện kiểm tra |
+## 3. Chức năng
+
+| Mã | Chức năng | Điều kiện chính |
 |---|---|---|
-| YC01 | Đăng nhập | Chặn trường trống và sai mật khẩu, tài khoản đúng mở màn hình chính |
-| YC02 | Quản lý học viên | Thêm/sửa/xóa bản ghi hợp lệ, tìm theo mã/tên/điện thoại và chặn trùng mã |
-| YC03 | Quản lý khóa | Lưu mã, tên, thời lượng, học phí và trạng thái, số giờ dương và học phí không âm |
-| YC04 | Quản lý lớp | Chọn khóa hợp lệ, nhập giảng viên, ngày bắt đầu/kết thúc, sĩ số và trạng thái |
-| YC05 | Đăng ký học | Lưu học viên vào lớp, chặn trùng, lớp đầy và lớp đã kết thúc, cập nhật trạng thái đăng ký |
-| YC06 | Quản lý kết quả | Điểm từ 0 đến 10, điểm TB đúng công thức và xếp loại đúng |
-| YC07 | Thống kê | Tổng hợp theo lớp, loại đăng ký đã hủy, giữ học phí tại thời điểm ghi danh |
-| YC08 | Xuất CSV | Xuất danh sách học viên, bảng điểm và báo cáo, đọc được tiếng Việt trong Excel |
-| YC09 | Đổi mật khẩu | Kiểm tra mật khẩu hiện tại, xác nhận khớp và giữ mật khẩu mới sau khi khởi động lại |
+| YC01 | Đăng nhập | Không chấp nhận trường trống, tài khoản sai hoặc đã khóa |
+| YC02 | Học viên | Thêm/sửa/xóa/tìm theo mã, tên, điện thoại; chặn trùng mã |
+| YC03 | Khóa học | Quản lý mã, tên, số giờ, học phí và hoạt động |
+| YC04 | Lớp học | Chọn khóa, giảng viên, ngày học, sĩ số và trạng thái |
+| YC05 | Đăng ký học | Chặn trùng, lớp đầy, lớp kết thúc hoặc quá ngày kết thúc |
+| YC06 | Kết quả | Điểm từ 0 đến 10; tính trung bình và xếp loại |
+| YC07 | Thống kê | Tổng hợp đăng ký hiệu lực, kết quả và học phí theo lớp |
+| YC08 | Xuất CSV | Xuất danh sách, điểm và thống kê; hỗ trợ tiếng Việt |
+| YC09 | Đổi mật khẩu | Kiểm tra mật khẩu cũ, độ dài và xác nhận |
+| YC10 | Góp ý/Báo lỗi | Lưu nội dung, ảnh và trạng thái; phân quyền xem/xử lý |
 
-## 4. Luồng nghiệp vụ chính
+## 4. Quy tắc nghiệp vụ
 
-1. Quản trị viên hoặc nhân viên đăng nhập.
-2. Nhập thông tin học viên.
-3. Tạo khóa học và mở lớp thuộc khóa.
-4. Chọn học viên và lớp để đăng ký.
-5. Khi có kết quả học, chọn đăng ký và nhập điểm.
-6. Xem danh sách theo lớp, thống kê và xuất báo cáo CSV.
+- Mã học viên, khóa và lớp không trùng trong từng bảng.
+- Ngày sinh từ năm 1900 và trước hôm nay; điện thoại 8–15 chữ số, có thể có dấu + đầu.
+- Ngày kết thúc lớp không trước ngày bắt đầu; sĩ số tối đa lớn hơn 0.
+- Một học viên có tối đa một dòng đăng ký mỗi lớp, kể cả đã hủy.
+- Khi đăng ký mới hoặc khôi phục, kiểm tra lại học viên, khóa/lớp, trạng thái, ngày và số chỗ.
+- Trong ngày kết thúc vẫn được ghi danh nếu lớp còn chỗ và chưa ở trạng thái Kết thúc.
+- Đăng ký có kết quả phải xóa kết quả trước khi hủy. Khóa ngoại bảo vệ dữ liệu liên quan.
+- Lớp đã có đăng ký giữ nguyên khóa. Lớp thuộc khóa ngừng hoạt động vẫn được cập nhật giảng viên, ngày và trạng thái.
+- Học phí được sao chép tại thời điểm đăng ký; thay học phí khóa không sửa lịch sử.
+- Điểm TB = 0,4 × quá trình + 0,6 × cuối kỳ, làm tròn hai chữ số; từ 5 là Đạt.
+- Thống kê không tính đăng ký đã hủy. Tổng học phí đăng ký không phải tổng tiền đã thu.
+- Phản hồi nhận một ảnh PNG/JPG tối đa 5 MB, mỗi chiều tối đa 8000 pixel.
 
-## 5. Quy tắc dữ liệu
+## 5. Dữ liệu
 
-- TaiKhoan có tên đăng nhập duy nhất. Mật khẩu được băm trước khi lưu.
-- HocVien, KhoaHoc và LopHoc có mã riêng, không trùng trong từng bảng.
-- Mỗi lớp thuộc một khóa. Ngày kết thúc từ ngày bắt đầu trở đi và sĩ số tối đa lớn hơn 0.
-- Một học viên có tối đa một dòng đăng ký cho mỗi lớp, kể cả đăng ký đã hủy.
-- Lớp đã qua ngày kết thúc hoặc có trạng thái Kết thúc sẽ chặn đăng ký mới và khôi phục. Có thể đăng ký trong ngày kết thúc nếu lớp vẫn mở hoặc đang học và còn chỗ.
-- Khi khôi phục đăng ký, chương trình kiểm tra lại trạng thái học viên, khóa/lớp và số chỗ.
-- Đăng ký có kết quả cần xóa kết quả trước khi hủy. Bản ghi đang được tham chiếu được bảo vệ bằng khóa ngoại.
-- Lớp đã có đăng ký giữ nguyên khóa học. Lớp cũ thuộc khóa ngừng hoạt động vẫn cập nhật được giảng viên, ngày học và trạng thái.
-- Học phí được sao chép vào đăng ký khi ghi danh để giữ lịch sử.
-- Nhóm quy ước điểm TB = 0,4 × điểm quá trình + 0,6 × điểm cuối kỳ, làm tròn hai chữ số. Điểm TB từ 5 là Đạt.
-- Thống kê học phí là giá trị các đăng ký, không bao gồm quản lý phiếu thu hoặc công nợ.
+| Bảng | Nội dung và quan hệ |
+|---|---|
+| TaiKhoan | Người dùng, vai trò, trạng thái và mật khẩu đã băm |
+| HocVien | Hồ sơ, thông tin liên hệ và trạng thái hoạt động |
+| KhoaHoc | Nội dung đào tạo, số giờ và học phí |
+| LopHoc | Thuộc một khóa, có giảng viên, lịch học và sĩ số |
+| DangKy | Liên kết học viên với lớp, lưu học phí lúc ghi danh |
+| KetQua | Một kết quả cho mỗi đăng ký |
+| GopY | Người gửi, loại, chức năng, nội dung, ảnh và trạng thái |
 
-## 6. Thiết kế dữ liệu
+## 6. Tổ chức mã nguồn
 
-| Bảng | Khóa chính | Liên kết |
-|---|---|---|
-| TaiKhoan | Id | Bảng đăng nhập độc lập |
-| HocVien | Id | Một học viên có nhiều đăng ký |
-| KhoaHoc | Id | Một khóa có nhiều lớp |
-| LopHoc | Id | KhoaHocId tham chiếu KhoaHoc |
-| DangKy | Id | HocVienId và LopHocId tham chiếu học viên/lớp |
-| KetQua | DangKyId | Mỗi đăng ký có tối đa một kết quả |
-
-Script có dữ liệu mẫu để giảng viên chạy thử. [ScriptDB.sql](../Database/ScriptDB.sql) dùng trong SSMS, [Schema.sql](../Database/Schema.sql) được nhúng trong chương trình.
-
-## 7. Phân lớp mã nguồn
-
-| Tầng | Nhiệm vụ | Ví dụ |
-|---|---|---|
-| DTO | Chứa dữ liệu trao đổi | Student, Course, ClassRoom, UserSession |
-| DAL | Kết nối và truy vấn SQL có tham số | StudentRepository, TrainingRepository, StudyRepository |
-| BUS | Kiểm tra dữ liệu và nghiệp vụ | StudentService, TrainingService, StudyService |
-| GUI | Nạp danh sách, nhận dữ liệu và xử lý nút | LoginForm, MainForm và các phần module |
-
-Các chức năng đăng ký dùng giao dịch để kiểm tra số chỗ và lưu cùng một lượt.
-
-## 8. Phân công và tích hợp
-
-- Nguyễn Hải Đăng phụ trách TaiKhoan/HocVien, đăng nhập, đổi mật khẩu và quản lý học viên.
-- Đoàn Thành Đạt phụ trách KhoaHoc/LopHoc, quản lý khóa, lớp và kiểm tra dữ liệu lớp.
-- Ngô Hoàng Hải phụ trách DangKy/KetQua, đăng ký, điểm, thống kê và xuất CSV.
-- Cả nhóm thiết kế CSDL, thống nhất phần dùng chung, ghép bài và kiểm tra luồng hoàn chỉnh.
-
-## 9. Cách kiểm tra khi nộp
-
-1. Giải nén toàn bộ mã nguồn hoặc clone repo.
-2. Mở solution và chạy bằng Visual Studio.
-3. Đăng nhập bằng tài khoản mẫu trong README.
-4. Thêm một học viên, tạo khóa và lớp, sau đó đăng ký học viên vào lớp.
-5. Thử đăng ký trùng, nhập sai ngày hoặc đăng ký vào lớp đầy.
-6. Nhập điểm và đối chiếu thống kê, xuất CSV.
-7. Đăng nhập nhân viên để kiểm tra quyền xóa.
-8. Chạy `Verify.ps1` nếu cần kiểm tra lại tự động.
-
-Đối chiếu [README](../README.md) và [nhật ký kiểm thử](images/verification.txt) để xem cách chạy và kết quả đã thực hiện.
+GUI nhận thao tác; DTO chứa dữ liệu; BUS kiểm tra; DAL thực hiện SQL có tham số. Thao tác ghi danh sử dụng giao dịch để tránh vượt sĩ số khi có nhiều yêu cầu đồng thời. Giao diện dùng control chuẩn của WinForms, bố cục chia bằng Panel và TableLayoutPanel.

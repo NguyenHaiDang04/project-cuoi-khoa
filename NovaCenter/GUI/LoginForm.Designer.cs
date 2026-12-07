@@ -5,14 +5,11 @@ namespace NovaCenter.GUI
 {
     partial class LoginForm
     {
-        private Label title;
-        private Label lblStatus;
-        private TextBox txtUsername;
-        private TextBox txtPassword;
+        private Label title, lblStatus;
+        private PictureBox brandLogo;
+        private TextBox txtUsername, txtPassword;
         private CheckBox chkShowPassword;
-        private Button btnLogin;
-        private Button btnRetry;
-        private Button btnExit;
+        private Button btnLogin, btnRetry, btnExit;
         private ErrorProvider errors;
 
         protected override void Dispose(bool disposing)
@@ -23,89 +20,80 @@ namespace NovaCenter.GUI
 
         private void InitializeComponent()
         {
-            title = new Label();
-            lblStatus = new Label();
-            txtUsername = new TextBox();
-            txtPassword = new TextBox();
-            chkShowPassword = new CheckBox();
-            btnLogin = new Button();
-            btnRetry = new Button();
-            btnExit = new Button();
-            errors = new ErrorProvider();
-            var usernameLabel = new Label();
-            var passwordLabel = new Label();
             SuspendLayout();
-
-            title.Text = "TRUNG TÂM TIN HỌC NOVA";
-            title.Font = new Font("Segoe UI",14F,FontStyle.Bold);
-            title.TextAlign = ContentAlignment.MiddleCenter;
-            title.Location = new Point(22,23);
-            title.Size = new Size(470,44);
-
-            usernameLabel.Text = "Tên đăng nhập";
-            usernameLabel.Location = new Point(39,106);
-            usernameLabel.Size = new Size(116,25);
-            txtUsername.Name = "txtUsername";
-            txtUsername.Location = new Point(165,102);
-            txtUsername.Size = new Size(280,27);
-            txtUsername.MaxLength = 50;
-
-            passwordLabel.Text = "Mật khẩu";
-            passwordLabel.Location = new Point(39,153);
-            passwordLabel.Size = new Size(116,25);
-            txtPassword.Name = "txtPassword";
-            txtPassword.Location = new Point(165,149);
-            txtPassword.Size = new Size(280,27);
-            txtPassword.MaxLength = 100;
-            txtPassword.UseSystemPasswordChar = true;
-
-            chkShowPassword.Name = "chkShowPassword";
-            chkShowPassword.Text = "Hiện mật khẩu";
-            chkShowPassword.Location = new Point(165,190);
-            chkShowPassword.Size = new Size(230,27);
-            chkShowPassword.CheckedChanged += this.ShowPasswordChanged;
-
-            btnLogin.Name = "btnLogin";
-            btnLogin.Text = "Đăng nhập";
-            btnLogin.Location = new Point(165,239);
-            btnLogin.Size = new Size(131,34);
-            btnLogin.Enabled = false;
-            btnLogin.Click += this.LoginClick;
-            btnExit.Name = "btnExit";
-            btnExit.Text = "Thoát";
-            btnExit.Location = new Point(314,239);
-            btnExit.Size = new Size(131,34);
-            btnExit.Click += (sender,e) => Close();
-
-            btnRetry.Name = "btnRetry";
-            btnRetry.Text = "Kết nối lại";
-            btnRetry.Location = new Point(165,288);
-            btnRetry.Size = new Size(280,31);
-            btnRetry.Visible = false;
-            btnRetry.Click += this.RetryClick;
-
-            lblStatus.Name = "lblStatus";
-            lblStatus.Location = new Point(28,337);
-            lblStatus.Size = new Size(456,62);
-            lblStatus.TextAlign = ContentAlignment.MiddleCenter;
-            lblStatus.Text = "Đang kết nối SQL Server...";
-            errors.ContainerControl = this;
-            errors.BlinkStyle = ErrorBlinkStyle.NeverBlink;
-            AcceptButton = btnLogin;
-            CancelButton = btnExit;
+            Font = new Font("Segoe UI", 11F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            Font = new Font("Segoe UI",9F);
-            AutoScaleDimensions = new SizeF(7F,15F);
-            ClientSize = new Size(514,416);
+            ClientSize = new Size(560, 620);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
+            BackColor = AppTheme.Background;
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Nova - Đăng nhập";
-            Controls.AddRange(new Control[] {title,usernameLabel,passwordLabel,txtUsername,txtPassword,
-                chkShowPassword,btnLogin,btnExit,btnRetry,lblStatus});
-            Shown += this.FormShown;
-            ResumeLayout(false);
-            PerformLayout();
+            Text = "NOVA — Đăng nhập";
+            errors = new ErrorProvider { ContainerControl = this, BlinkStyle = ErrorBlinkStyle.NeverBlink };
+            var header = new Panel { Dock = DockStyle.Top, Height = 126, BackColor = AppTheme.Navy };
+            brandLogo = new PictureBox {
+                Name = "brandLogo", Location = new Point(36, 28), Size = new Size(70, 70),
+                SizeMode = PictureBoxSizeMode.Zoom, TabStop = false, AccessibleName = "Logo NOVA"
+            };
+            title = new Label {
+                Text = "NOVA", Font = new Font("Segoe UI", 26F, FontStyle.Bold), ForeColor = Color.White,
+                Location = new Point(125, 22), Size = new Size(370, 52)
+            };
+            var subtitle = new Label {
+                Text = "Trung tâm tin học • Quản lý học viên", ForeColor = Color.FromArgb(199, 222, 244),
+                Location = new Point(130, 78), Size = new Size(390, 30), Font = new Font("Segoe UI", 10F)
+            };
+            header.Controls.AddRange(new Control[] { brandLogo, title, subtitle });
+            txtUsername = new TextBox { Name = "txtUsername", MaxLength = 50, TabIndex = 0 };
+            txtPassword = new TextBox { Name = "txtPassword", MaxLength = 100, UseSystemPasswordChar = true, TabIndex = 1 };
+            chkShowPassword = new CheckBox {
+                Name = "chkShowPassword", Text = "Hiện mật khẩu", Dock = DockStyle.Fill, TabIndex = 2
+            };
+            chkShowPassword.CheckedChanged += ShowPasswordChanged;
+            btnLogin = new Button { Name = "btnLogin", Text = "Đăng nhập", Enabled = false, Dock = DockStyle.Fill, TabIndex = 3 };
+            btnExit = new Button { Name = "btnExit", Text = "Thoát", Dock = DockStyle.Fill, TabIndex = 4 };
+            btnRetry = new Button { Name = "btnRetry", Text = "Kết nối lại", Dock = DockStyle.Fill, Visible = false, TabIndex = 5 };
+            AppTheme.Button(btnLogin, true);
+            AppTheme.Button(btnExit);
+            AppTheme.Button(btnRetry);
+            btnLogin.Click += LoginClick;
+            btnRetry.Click += RetryClick;
+            btnExit.Click += (sender, e) => Close();
+            AcceptButton = btnLogin;
+            CancelButton = btnExit;
+            lblStatus = new Label {
+                Name = "lblStatus", Text = "Đang kết nối SQL Server...", Dock = DockStyle.Bottom,
+                Height = 80, Padding = new Padding(24, 10, 24, 10), TextAlign = ContentAlignment.MiddleLeft,
+                BackColor = Color.FromArgb(229, 243, 241), ForeColor = AppTheme.Teal
+            };
+            var fields = AppTheme.Columns(1);
+            fields.Padding = new Padding(24, 14, 24, 12);
+            fields.RowCount = 7;
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, 42));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, 76));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, 76));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, 42));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, 58));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, 48));
+            fields.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+            fields.Controls.Add(AppTheme.Label("Đăng nhập vào hệ thống", 17F, true), 0, 0);
+            fields.Controls.Add(AppTheme.Field("Tên đăng nhập", txtUsername), 0, 1);
+            fields.Controls.Add(AppTheme.Field("Mật khẩu", txtPassword), 0, 2);
+            fields.Controls.Add(chkShowPassword, 0, 3);
+            var buttons = AppTheme.Columns(2);
+            buttons.Controls.Add(btnLogin, 0, 0);
+            buttons.Controls.Add(btnExit, 1, 0);
+            fields.Controls.Add(buttons, 0, 4);
+            fields.Controls.Add(btnRetry, 0, 5);
+            var hint = AppTheme.Label("Sử dụng tài khoản do trung tâm cấp.", 10F);
+            hint.ForeColor = AppTheme.Muted;
+            fields.Controls.Add(hint, 0, 6);
+            Controls.Add(fields);
+            Controls.Add(header);
+            Controls.Add(lblStatus);
+            Shown += FormShown;
+            ResumeLayout(true);
         }
     }
 }

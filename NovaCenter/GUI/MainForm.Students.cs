@@ -50,13 +50,23 @@ namespace NovaCenter.GUI
 
         private void SaveStudentClick(object sender, EventArgs e) => Run(lblMessage, () =>
         {
+            // 1. Kiểm tra ô bắt buộc và gom thông tin học viên.
             if (!Required(errors,txtStudentCode,txtStudentName,txtPhone)) return;
-            int id = studentService.SaveStudent(new Student
+            var student = new Student
             {
-                Id = studentId,Code = txtStudentCode.Text,Name = txtStudentName.Text,BirthDate = dtBirth.Value,
-                Gender = cboGender.Text,Phone = txtPhone.Text,Email = txtEmail.Text,Address = txtAddress.Text,
+                Id = studentId,
+                Code = txtStudentCode.Text,
+                Name = txtStudentName.Text,
+                BirthDate = dtBirth.Value,
+                Gender = cboGender.Text,
+                Phone = txtPhone.Text,
+                Email = txtEmail.Text,
+                Address = txtAddress.Text,
                 Active = chkStudentActive.Checked
-            });
+            };
+            // 2. BUS kiểm tra dữ liệu; DAL lưu vào SQL Server.
+            int id = studentService.SaveStudent(student);
+            // 3. Lưu thành công mới tải lại bảng và hiện thông báo.
             LoadAll();
             Notice(lblMessage,"Đã lưu học viên #" + id + ".");
         });

@@ -1,68 +1,85 @@
-# Quản lý học viên tại Trung tâm Tin học Nova
+﻿# QUẢN LÝ HỌC VIÊN TẠI TRUNG TÂM TIN HỌC NOVA
 
-Đồ án cuối kỳ môn Lập trình .NET, lớp **D19QTANM1**.
+Đồ án cuối kỳ môn **Lập trình .NET** — lớp **D19QTANM1**.
 
-Phần mềm giúp nhân viên trung tâm quản lý học viên từ lúc ghi danh đến khi có kết quả học tập. Dự án dùng C# WinForms, .NET Framework 4.8 và ADO.NET với SQL Server.
+## 1. Giới thiệu
 
-## Phân công
+Phần mềm hỗ trợ nhân viên quản lý học viên, khóa học, lớp học, đăng ký học và kết quả học tập. Chương trình sử dụng C# WinForms, .NET Framework 4.8, ADO.NET và SQL Server.
 
-| Thành viên | Mã sinh viên | Công việc |
+Giao diện gồm menu bên trái, bảng danh sách và vùng nhập thông tin. Các trang dùng cùng màu sắc và cách bố trí. Ngoài nghiệp vụ đào tạo, người dùng có thể gửi góp ý hoặc báo lỗi, đính kèm ảnh và theo dõi trạng thái xử lý.
+
+## 2. Thành viên và phân công
+
+| Thành viên | Mã sinh viên | Phần việc |
 |---|---|---|
-| Nguyễn Hải Đăng | 24810320310 | Đăng nhập, đổi mật khẩu và quản lý học viên |
-| Đoàn Thành Đạt | 24810320056 | Quản lý khóa học và lớp học |
-| Ngô Hoàng Hải | 24810320650 | Đăng ký học, kết quả và thống kê |
+| Nguyễn Hải Đăng | 24810320310 | Tài khoản, học viên, giao diện chung và góp ý/báo lỗi |
+| Đoàn Thành Đạt | 24810320056 | Khóa học, lớp học và các điều kiện mở lớp |
+| Ngô Hoàng Hải | 24810320650 | Đăng ký học, kết quả học tập, thống kê và xuất báo cáo |
 
-[Sơ đồ phân công](docs/images/so_do_phan_cong.png) · [Hướng dẫn theo từng phần](docs/HUONG_DAN_THUC_HIEN.md)
+[Hướng dẫn theo phần việc](docs/HUONG_DAN_THUC_HIEN.md)
 
-## Cách chạy
+## 3. Chuẩn bị và chạy chương trình
 
-1. Tải toàn bộ repository và mở `NovaCenter.sln` trên Windows bằng Visual Studio. Máy cần **.NET desktop development**, **.NET Framework 4.8 Developer Pack** và **SQL Server LocalDB**.
-2. Chọn **NovaCenter** làm Startup Project rồi nhấn **F5**. Lần đầu, chương trình tạo CSDL `NovaCenterDB` cùng dữ liệu mẫu.
-3. Đăng nhập bằng `admin` / `Admin@123` hoặc `nhanvien` / `Nova@123` trên CSDL mới. Nếu đã đổi mật khẩu thì dùng mật khẩu mới.
+1. Cài Visual Studio 2022 với **.NET desktop development**, .NET Framework 4.8 Developer Pack và SQL Server Express LocalDB.
+2. Tải toàn bộ repo, giải nén và mở **NovaCenter.sln**.
+3. Chọn project **NovaCenter** làm Startup Project, nhấn **F5**.
+4. Chờ kết nối CSDL, sau đó đăng nhập.
 
-Nếu dùng SQL Server khác, sửa kết nối trong `NovaCenter/App.config`. Có thể chạy `Database/ScriptDB.sql` bằng SSMS để tạo CSDL. [Hướng dẫn chạy và kiểm thử](docs/CHAY_VA_KIEM_THU.md)
+| Quyền | Tài khoản mẫu | Mật khẩu mẫu |
+|---|---|---|
+| Quản trị viên | admin | Admin@123 |
+| Nhân viên | nhanvien | Nova@123 |
 
-## Thử một lượt từ đầu đến cuối
+Tài khoản mẫu áp dụng với CSDL mới. Nếu đã đổi mật khẩu thì dùng mật khẩu mới. Chương trình sử dụng tài khoản được cấp sẵn; mục Đăng ký học là ghi danh vào lớp, không phải đăng ký tài khoản.
 
-1. Ở tab **Học viên**, bấm **Nhập mới**, thêm học viên mã `HVDEMO` rồi thử tìm theo mã.
-2. Tạo khóa `DEMO` với học phí 1.000.000 đ. Mở lớp `DEMO-01` thuộc khóa đó, đặt sĩ số 2 và chọn ngày kết thúc sau hôm nay.
-3. Đăng ký `HVDEMO` vào lớp. Thử đăng ký lần nữa để xem thông báo trùng.
-4. Qua tab **Kết quả học tập**, chọn lớp và nhập điểm quá trình `8`, điểm cuối kỳ `9`. Điểm trung bình là `8,60`, xếp loại **Đạt**.
-5. Mở tab **Thống kê** để xem lớp có một đăng ký và tổng học phí đăng ký 1.000.000 đ. Dùng nút **Xuất báo cáo CSV** để lưu tệp.
+Lần đầu chạy, chương trình tạo NovaCenterDB và dữ liệu mẫu. Khi cập nhật từ phiên bản cũ, chương trình bổ sung bảng còn thiếu và giữ dữ liệu hiện có. Nếu dùng SQL Server khác, sửa kết nối trong NovaCenter/App.config; có thể tạo CSDL bằng Database/ScriptDB.sql.
 
-Lớp đầy, lớp có trạng thái **Kết thúc** hoặc lớp đã qua ngày kết thúc sẽ từ chối đăng ký mới và khôi phục đăng ký đã hủy. Học phí được lưu theo lúc ghi danh. Điểm trung bình tính theo 40% điểm quá trình và 60% điểm cuối kỳ. [Yêu cầu và quy tắc nghiệp vụ](docs/PHAN_TICH_YEU_CAU.md)
+[Hướng dẫn cài đặt và kiểm thử](docs/CHAY_VA_KIEM_THU.md)
 
-## Mã nguồn và CSDL
+## 4. Một lượt sử dụng
+
+1. Thêm học viên HVDEMO, nhập thông tin và bấm Lưu thay đổi.
+2. Tạo khóa DEMO, 30 giờ, học phí 1.000.000 đồng.
+3. Mở lớp DEMO-01 thuộc khóa DEMO, chọn ngày hợp lệ và sĩ số tối đa 2.
+4. Đăng ký HVDEMO vào DEMO-01; thử đăng ký lại để kiểm tra chặn trùng.
+5. Nhập điểm quá trình 8, điểm cuối kỳ 9. Điểm trung bình là 8,60, xếp loại Đạt.
+6. Xem Thống kê, xuất báo cáo CSV và mở tệp bằng Excel.
+7. Gửi một góp ý; đăng nhập quản trị viên để xem và cập nhật trạng thái xử lý.
+
+## 5. Cấu trúc chương trình
 
 | Thư mục | Nội dung |
 |---|---|
-| `NovaCenter/GUI` | Form, Designer và sự kiện nút bấm |
-| `NovaCenter/DTO` | Dữ liệu học viên, khóa học, lớp học và phiên đăng nhập |
-| `NovaCenter/BUS` | Kiểm tra dữ liệu nhập và quyền sử dụng |
-| `NovaCenter/DAL` | Truy vấn SQL có tham số và giao dịch khi đăng ký |
-| `Database` | Script tạo bảng và dữ liệu mẫu |
+| NovaCenter/GUI | Form, bố cục và sự kiện nút bấm |
+| NovaCenter/DTO | Đối tượng dữ liệu và phiên đăng nhập |
+| NovaCenter/BUS | Kiểm tra dữ liệu, quyền và quy tắc nghiệp vụ |
+| NovaCenter/DAL | Kết nối và câu lệnh SQL có tham số |
+| Database | Script tạo CSDL, bảng và dữ liệu mẫu |
+| NovaCenter/Tests | Bộ kiểm thử tự động trên CSDL riêng |
+| docs | Phân tích, hướng dẫn và ảnh chương trình |
 
-CSDL có sáu bảng `TaiKhoan`, `HocVien`, `KhoaHoc`, `LopHoc`, `DangKy` và `KetQua`. Khóa học có nhiều lớp. Phiếu đăng ký nối học viên với lớp, và mỗi phiếu có tối đa một kết quả.
+Luồng xử lý: **Giao diện → BUS → DAL → SQL Server**. CSDL gồm TaiKhoan, HocVien, KhoaHoc, LopHoc, DangKy, KetQua và GopY.
 
-## Kiểm thử
+## 6. Kiểm thử
 
-Chạy lệnh sau từ thư mục có `NovaCenter.sln`.
+Chạy tại thư mục có NovaCenter.sln:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Verify.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Verify.ps1 -Configuration Release
 ```
 
-Bản nộp build thành công và đạt **70/70 ca tự động** trên Windows với SQL Server LocalDB. Script dùng CSDL thử riêng và lưu kết quả trong `TestOutput`. Hộp thoại xóa và lưu tệp, mở CSV bằng Excel và chạy trên máy khác là các bước thử tay. [Nhật ký kiểm thử](docs/images/verification.txt) · [Danh sách ca thử](docs/KE_HOACH_KIEM_THU.md)
+Bản Release build thành công và đạt **113/113 kiểm tra tự động**. Nội dung gồm đăng nhập, CRUD, phân quyền, điều kiện đăng ký, điểm, CSV, góp ý và bố cục nút trên 7 trang ở kích thước 1120×720, 1366×768, 1600×900. CSDL thử Nova_Test_ được tạo riêng và dọn sau khi chạy.
 
-## Hình ảnh chương trình
+Hộp thoại chọn/lưu tệp, thao tác xóa có xác nhận, mở CSV bằng Excel và hiển thị DPI trên máy khác cần kiểm tra trực tiếp.
 
-| Màn hình | Hình minh họa |
-|---|---|
-| Đăng nhập | ![Đăng nhập](docs/images/01_login.png) |
-| Học viên | ![Học viên](docs/images/02_students.png) |
-| Khóa học | ![Khóa học](docs/images/03_courses.png) |
-| Lớp học | ![Lớp học](docs/images/04_classes.png) |
-| Đăng ký | ![Đăng ký](docs/images/05_enrollment.png) |
-| Kết quả | ![Kết quả](docs/images/06_results.png) |
-| Thống kê | ![Thống kê](docs/images/07_report.png) |
-| Đổi mật khẩu | ![Đổi mật khẩu](docs/images/08_password.png) |
+[Nhật ký kiểm thử](docs/images/verification.txt) · [Kế hoạch kiểm thử](docs/KE_HOACH_KIEM_THU.md)
+
+## 7. Hình ảnh
+
+![Quản lý học viên](docs/images/02_students.png)
+
+![Thống kê](docs/images/07_report.png)
+
+![Góp ý và báo lỗi](docs/images/09_feedback.png)
+
+[Phân tích yêu cầu](docs/PHAN_TICH_YEU_CAU.md) · [Giải thích giao diện](docs/GIAO_DIEN_DON_GIAN.md)

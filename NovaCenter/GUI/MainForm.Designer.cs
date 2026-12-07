@@ -8,6 +8,7 @@ namespace NovaCenter.GUI
         private TabControl tabs;
         private Label lblMessage;
         private Label lblUser;
+        private PictureBox brandLogo;
         private Button btnReload;
         private Button btnLogout;
         private ErrorProvider errors;
@@ -89,6 +90,7 @@ namespace NovaCenter.GUI
             this.tabs = new TabControl();
             this.lblMessage = new Label();
             this.lblUser = new Label();
+            this.brandLogo = new PictureBox();
             this.btnReload = new Button();
             this.btnLogout = new Button();
             this.errors = new ErrorProvider();
@@ -898,8 +900,14 @@ namespace NovaCenter.GUI
             label39.Text = "Mật khẩu mới có từ 8 đến 100 ký tự.";
             this.tabPassword.Controls.Add(label39);
 
-            this.lblUser.Location = new Point(16, 18);
-            this.lblUser.Size = new Size(790, 32);
+            this.brandLogo.Name = "brandLogo";
+            this.brandLogo.Location = new Point(16, 13);
+            this.brandLogo.Size = new Size(42, 42);
+            this.brandLogo.SizeMode = PictureBoxSizeMode.Zoom;
+            this.brandLogo.TabStop = false;
+            this.brandLogo.AccessibleName = "Logo NOVA";
+            this.lblUser.Location = new Point(70, 18);
+            this.lblUser.Size = new Size(736, 32);
             this.lblUser.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             this.lblUser.TextAlign = ContentAlignment.MiddleLeft;
 
@@ -934,6 +942,7 @@ namespace NovaCenter.GUI
             this.Text = "NOVA - Quản lý học viên Trung tâm Tin học";
             this.Controls.Add(this.tabs);
             this.Controls.Add(this.lblUser);
+            this.Controls.Add(this.brandLogo);
             this.Controls.Add(this.btnReload);
             this.Controls.Add(this.btnLogout);
             this.Controls.Add(this.lblMessage);

@@ -14,6 +14,7 @@
     <DebugType>portable</DebugType>
     <WarningLevel>4</WarningLevel>
     <Deterministic>true</Deterministic>
+    <ApplicationIcon>Assets\nova-app.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -46,10 +47,19 @@
     <Compile Include="GUI\MainForm.Study.cs" />
     <Compile Include="GUI\MainForm.Password.cs" />
     <Compile Include="GUI\Ui.cs" />
+    <Compile Include="GUI\Branding.cs" />
+    <Compile Include="GUI\AppTheme.cs" />
+    <Compile Include="GUI\MainForm.Layout.cs" />
+    <Compile Include="GUI\FeedbackForm.cs" />
+    <Compile Include="BUS\FeedbackService.cs" />
+    <Compile Include="DAL\FeedbackRepository.cs" />
     <Compile Include="Tests\Verification.cs" />
     <Compile Include="Tests\DangVerification.cs" />
+    <Compile Include="Tests\FeedbackVerification.cs" />
     <Compile Include="Program.cs" />
     <None Include="App.config" />
+    <EmbeddedResource Include="Assets\nova-logo.png"><LogicalName>NovaCenter.Logo.png</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="Assets\nova-app.ico"><LogicalName>NovaCenter.App.ico</LogicalName></EmbeddedResource>
     <EmbeddedResource Include="..\Database\Schema.sql"><LogicalName>NovaCenter.Schema.sql</LogicalName></EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
