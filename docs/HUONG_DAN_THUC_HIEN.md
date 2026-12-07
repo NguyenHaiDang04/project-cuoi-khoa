@@ -34,6 +34,16 @@ Khi lưu lớp, đọc khóa đang chọn và thông tin trên form. BUS kiểm 
 
 Kiểm tra: thêm khóa, thêm lớp, sửa giảng viên, nhập ngày sai, thử xóa dữ liệu đang được dùng, thử mở lớp cho khóa ngừng hoạt động.
 
+Ảnh màn hình quản lý khóa học:
+
+![Quản lý khóa học](images/03_courses.png)
+
+Ảnh màn hình quản lý lớp học:
+
+![Quản lý lớp học](images/04_classes.png)
+
+[Chi tiết phần việc Đoàn Thành Đạt](PHAN_VIEC_DOAN_THANH_DAT.md)
+
 ## 4. Ngô Hoàng Hải — Đăng ký, kết quả và thống kê
 
 | Phần | Tệp chính |

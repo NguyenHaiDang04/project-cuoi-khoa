@@ -13,7 +13,7 @@ Giao diện gồm menu bên trái, bảng danh sách và vùng nhập thông tin
 | Thành viên | Mã sinh viên | Phần việc |
 |---|---|---|
 | Nguyễn Hải Đăng | 24810320310 | Tài khoản, học viên, giao diện chung và góp ý/báo lỗi |
-| Đoàn Thành Đạt | 24810320056 | Khóa học, lớp học và các điều kiện mở lớp |
+| [Đoàn Thành Đạt](docs/PHAN_VIEC_DOAN_THANH_DAT.md) | 24810320056 | Khóa học, lớp học và các điều kiện mở lớp |
 | Ngô Hoàng Hải | 24810320650 | Đăng ký học, kết quả học tập, thống kê và xuất báo cáo |
 
 [Hướng dẫn theo phần việc](docs/HUONG_DAN_THUC_HIEN.md)
@@ -77,6 +77,22 @@ Hộp thoại chọn/lưu tệp, thao tác xóa có xác nhận, mở CSV bằng
 ## 7. Hình ảnh
 
 ![Quản lý học viên](docs/images/02_students.png)
+
+### Khóa học — phần việc Đoàn Thành Đạt
+
+Danh sách khóa học, thời lượng, học phí và các nút thêm, lưu, xóa.
+
+![Quản lý khóa học](docs/images/03_courses.png)
+
+### Lớp học — phần việc Đoàn Thành Đạt
+
+Danh sách lớp theo khóa học; nhập giảng viên, ngày học, sĩ số và trạng thái.
+
+![Quản lý lớp học](docs/images/04_classes.png)
+
+[Chi tiết phần khóa học và lớp học](docs/PHAN_VIEC_DOAN_THANH_DAT.md)
+
+### Thống kê và phản hồi
 
 ![Thống kê](docs/images/07_report.png)
 
