@@ -14,7 +14,7 @@ Giao diện gồm menu bên trái, bảng danh sách và vùng nhập thông tin
 |---|---|---|
 | Nguyễn Hải Đăng | 24810320310 | Tài khoản, học viên, giao diện chung và góp ý/báo lỗi |
 | [Đoàn Thành Đạt](docs/PHAN_VIEC_DOAN_THANH_DAT.md) | 24810320056 | Khóa học, lớp học và các điều kiện mở lớp |
-| Ngô Hoàng Hải | 24810320650 | Đăng ký học, kết quả học tập, thống kê và xuất báo cáo |
+| [Ngô Hoàng Hải](docs/PHAN_VIEC_NGO_HOANG_HAI.md) | 24810320650 | Đăng ký học, kết quả học tập, thống kê và xuất báo cáo |
 
 [Hướng dẫn theo phần việc](docs/HUONG_DAN_THUC_HIEN.md)
 
@@ -92,9 +92,25 @@ Danh sách lớp theo khóa học; nhập giảng viên, ngày học, sĩ số v
 
 [Chi tiết phần khóa học và lớp học](docs/PHAN_VIEC_DOAN_THANH_DAT.md)
 
-### Thống kê và phản hồi
+### Đăng ký học — phần việc Ngô Hoàng Hải
+
+Ghi danh học viên vào lớp, theo dõi học phí lúc đăng ký và trạng thái học.
+
+![Đăng ký học](docs/images/05_enrollment.png)
+
+### Kết quả học tập — phần việc Ngô Hoàng Hải
+
+Lưu điểm quá trình, điểm cuối kỳ, tính trung bình và xếp loại.
+
+![Kết quả học tập](docs/images/06_results.png)
+
+### Thống kê và xuất CSV — phần việc Ngô Hoàng Hải
 
 ![Thống kê](docs/images/07_report.png)
+
+[Chi tiết phần đăng ký, kết quả và thống kê](docs/PHAN_VIEC_NGO_HOANG_HAI.md)
+
+### Góp ý và báo lỗi
 
 ![Góp ý và báo lỗi](docs/images/09_feedback.png)
 

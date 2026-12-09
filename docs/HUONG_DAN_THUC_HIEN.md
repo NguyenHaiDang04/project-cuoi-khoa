@@ -61,6 +61,14 @@ Thống kê loại đăng ký đã hủy, giữ học phí ghi danh và tổng h
 
 Kiểm tra: đăng ký trùng, lớp đầy, lớp kết thúc, hủy/khôi phục, nhập điểm 8 và 9, thử điểm sai, đối chiếu thống kê và mở CSV.
 
+![Đăng ký học](images/05_enrollment.png)
+
+![Kết quả học tập](images/06_results.png)
+
+![Thống kê và xuất CSV](images/07_report.png)
+
+[Chi tiết phần việc Ngô Hoàng Hải](PHAN_VIEC_NGO_HOANG_HAI.md)
+
 ## 5. Ghép và kiểm tra
 
 Các gói phần việc là mã nguồn ghép vào repo gốc, không phải ba ứng dụng độc lập. Giữ đúng đường dẫn; không chép bin, obj hoặc .git từ máy khác. Trước khi chép, cập nhật repo và lưu phần đang làm của mình.
